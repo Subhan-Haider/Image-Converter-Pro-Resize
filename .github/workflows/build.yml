@@ -40,19 +40,15 @@ jobs:
 
       - name: Build for Windows
         if: matrix.os == 'windows-latest'
-        run: npm run build:win:all
+        run: npx electron-builder --win -c.win.certificateFile=null -c.win.certificatePassword=null
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Disables code signing for CI
-          CSC_IDENTITY_AUTO_DISCOVERY: false
-          WIN_CSC_LINK: ""
 
       - name: Build for macOS
         if: matrix.os == 'macos-latest'
-        run: npm run build:mac
+        run: npx electron-builder --mac -c.mac.identity=null
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CSC_IDENTITY_AUTO_DISCOVERY: false
 
       - name: Build for Linux
         if: matrix.os == 'ubuntu-latest'

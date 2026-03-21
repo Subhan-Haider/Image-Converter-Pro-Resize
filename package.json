@@ -44,21 +44,13 @@
         "nsis",
         "portable"
       ],
-      "icon": "assets/icon.ico",
-      "sign": null,
-      "signingHashAlgorithms": [],
-      "verifyUpdateCodeSignature": false,
-      "certificateFile": null,
-      "certificatePassword": null,
-      "signDlls": false,
-      "signAndEditExecutable": false
+      "sign": null
     },
     "mac": {
       "target": [
         "dmg",
         "zip"
       ],
-      "icon": "assets/icon.icns",
       "category": "public.app-category.utilities"
     },
     "linux": {

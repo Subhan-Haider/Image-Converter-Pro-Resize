@@ -57,7 +57,7 @@
         "en-US"
       ],
       "showNameOnTiles": true,
-      "icon": "assets/icon_new.png"
+      "icon": "assets/icon.png"
     },
     "mac": {
       "target": [
@@ -72,7 +72,7 @@
         "deb",
         "rpm"
       ],
-      "icon": "assets/icon_new.png",
+      "icon": "assets/icon.png",
       "category": "Graphics",
       "maintainer": "Subhan Haider <setupg98@gmail.com>"
     },

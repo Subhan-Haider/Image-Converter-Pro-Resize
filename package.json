@@ -44,7 +44,8 @@
         "nsis",
         "portable"
       ],
-      "sign": null
+      "sign": null,
+      "forceCodeSigning": false
     },
     "mac": {
       "target": [

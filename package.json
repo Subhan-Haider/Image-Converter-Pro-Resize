@@ -21,7 +21,7 @@
     "electron",
     "image-processing"
   ],
-  "author": "",
+  "author": "Subhan Haider <subhanhaider.pro@gmail.com>",
   "license": "MIT",
   "devDependencies": {
     "electron": "^28.0.0",
@@ -61,7 +61,8 @@
         "rpm"
       ],
       "icon": "assets/icon.png",
-      "category": "Graphics"
+      "category": "Graphics",
+      "maintainer": "Subhan Haider <subhanhaider.pro@gmail.com>"
     },
     "nsis": {
       "oneClick": false,

@@ -56,7 +56,8 @@
       "languages": [
         "en-US"
       ],
-      "showNameOnTiles": true
+      "showNameOnTiles": true,
+      "icon": "assets/icon_new.png"
     },
     "mac": {
       "target": [

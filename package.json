@@ -13,7 +13,7 @@
     "build:store": "electron-builder --win appx",
     "build:mac": "electron-builder --mac",
     "build:linux": "electron-builder --linux",
-    "build:msix": "electron-builder --win msix",
+    "build:msix": "electron-builder --win appx",
     "clean:cache": "rmdir /s /q %LOCALAPPDATA%\\electron-builder\\Cache 2>nul || echo Cache cleared"
   },
   "keywords": [
@@ -58,7 +58,8 @@
       "languages": [
         "en-US"
       ],
-      "showNameOnTiles": true
+      "showNameOnTiles": true,
+      "backgroundColor": "transparent"
     },
     "mac": {
       "target": [

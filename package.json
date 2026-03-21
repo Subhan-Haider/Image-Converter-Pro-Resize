@@ -42,9 +42,22 @@
     "win": {
       "target": [
         "nsis",
-        "portable"
+        "portable",
+        "appx"
       ],
       "forceCodeSigning": false
+    },
+    "appx": {
+      "publisher": "CN=Subhan Haider",
+      "publisherDisplayName": "Subhan Haider",
+      "identityName": "com.imageconverterpro.desktop",
+      "applicationId": "ImageConverterPro",
+      "displayName": "Image Converter Pro",
+      "languages": [
+        "en-US"
+      ],
+      "showNameOnTiles": true,
+      "setAsDefaultHandler": true
     },
     "mac": {
       "target": [

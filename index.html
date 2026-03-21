@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Image Converter Pro Desktop - Convert, compress, and batch process images">
+    <title>Image Converter Pro - Desktop</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/icon.png" alt="Logo" class="sidebar-logo">
+                <span class="sidebar-title">Converter Pro</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="converter" title="Image Converter">
+                    <div class="nav-indicator"></div>
+                    <span class="nav-icon">🔄</span>
+                    <span class="nav-text">Converter</span>
+                </button>
+                <button class="nav-item" data-view="enhancer" title="Image Enhancer">
+                    <div class="nav-indicator"></div>
+                    <span class="nav-icon">💎</span>
+                    <span class="nav-text">Quality Pro</span>
+                </button>
+                <button class="nav-item" data-view="history" title="Conversion History">
+                    <div class="nav-indicator"></div>
+                    <span class="nav-icon">📜</span>
+                    <span class="nav-text">History</span>
+                    <span id="historyBadge" class="nav-badge" style="display: none;">0</span>
+                </button>
+                <button class="nav-item" data-view="presets" title="My Presets">
+                    <div class="nav-indicator"></div>
+                    <span class="nav-icon">📌</span>
+                    <span class="nav-text">Presets</span>
+                </button>
+                <button class="nav-item" data-view="settings" title="App Settings">
+                    <div class="nav-indicator"></div>
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </button>
+                <button class="nav-item" data-view="engine" title="Local Engine">
+                    <div class="nav-indicator"></div>
+                    <span class="nav-icon">🛡️</span>
+                    <span class="nav-text">Local Engine</span>
+                </button>
+                <button class="nav-item" data-view="about" title="About">
+                    <div class="nav-indicator"></div>
+                    <span class="nav-icon">ℹ️</span>
+                    <span class="nav-text">About</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="container">
+                <header>
+                    <div class="header-top">
+                        <div class="header-actions">
+                            <div class="image-count-badge" id="imageCountBadge" style="display: none;">
+                                <span id="imageCount">0</span> Images
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="converterView" class="view section-active">
+                    <div class="welcome-header">
+                        <img src="assets/icon.png" alt="Logo" class="main-logo">
+                        <h1>Image Converter Pro</h1>
+                        <p class="subtitle">Next-generation local image processing</p>
+                    </div>
+
+                    <!-- Upload Section -->
+                    <section class="upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <h2>Drag & Drop Image(s) Here</h2>
+                                <p>or click to browse files</p>
+                                <p
+                                    style="margin-top: 10px; font-size: 1.1rem; font-weight: 600; color: var(--primary);">
+                                    📋 Or press <kbd
+                                        style="background: var(--bg-elevated); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border);">Ctrl+V</kbd>
+                                    to paste from clipboard</p>
+                                <p class="formats">Supports: PNG, JPG, JPEG, WEBP, BMP, TIFF, GIF, SVG, AVIF, HEIC</p>
+                                <p class="formats" style="margin-top: 10px; font-weight: 600;">✓ Upload 1 image or many
+                                    images at
+                                    once</p>
+                                <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Settings Panel -->
+                    <section class="settings-panel" id="settingsPanel" style="display: none;">
+                        <h3>⚙️ Conversion Settings</h3>
+
+                        <!-- Preset Packs Section -->
+                        <div class="presets-section">
+                            <h4>🎯 Quick Presets (Auto-Generate Multiple Sizes)</h4>
+                            <div class="preset-buttons">
+                                <button class="preset-btn" data-preset="none">✨ Custom</button>
+                                <button class="preset-btn" data-preset="logo">🖼️ Logo Pack</button>
+                                <button class="preset-btn" data-preset="favicon">🌍 Favicon</button>
+                                <button class="preset-btn" data-preset="android">🤖 Android</button>
+                                <button class="preset-btn" data-preset="ios">🍎 iOS Icon</button>
+                                <button class="preset-btn" data-preset="social">📱 Social</button>
+                                <button class="preset-btn" data-preset="all">🔥 All Sizes</button>
+                                <button class="preset-btn" data-preset="custom-list">📏 Builder</button>
+                            </div>
+                            <div class="preset-info" id="presetInfo"></div>
+                        </div>
+
+                        <!-- Custom Size List Builder -->
+                        <div class="custom-size-list-section" id="customSizeListSection" style="display: none;">
+                            <h4>📏 Build Your Custom Size List</h4>
+                            <div class="add-size-form">
+                                <div class="size-inputs">
+                                    <input type="number" id="newSizeWidth" placeholder="Width" min="1"
+                                        class="size-input">
+                                    <span class="size-separator">×</span>
+                                    <input type="number" id="newSizeHeight" placeholder="Height" min="1"
+                                        class="size-input">
+                                    <button class="btn btn-primary" id="addSizeBtn">+ Add Size</button>
+                                </div>
+                                <label style="display: flex; align-items: center; margin-top: 10px; gap: 8px;">
+                                    <input type="checkbox" id="newSizeKeepAspect">
+                                    Keep aspect ratio (auto-calculate one dimension)
+                                </label>
+                            </div>
+                            <div class="custom-sizes-list" id="customSizesList">
+                                <p class="empty-message">No custom sizes added yet. Click "+ Add Size" to start building
+                                    your list.
+                                </p>
+                            </div>
+                            <div class="custom-list-actions">
+                                <button class="btn btn-secondary" id="clearSizeListBtn">🗑️ Clear All Sizes</button>
+                                <button class="btn btn-secondary" id="saveSizeListPresetBtn">💾 Save as Preset</button>
+                            </div>
+                        </div>
+
+                        <!-- Basic Settings - Always Visible -->
+                        <div class="settings-section basic-settings">
+                            <h4>⚙️ Basic Settings</h4>
+                            <div class="settings-grid">
+                                <div class="setting-group">
+                                    <label for="outputFormat">Output Format</label>
+                                    <select id="outputFormat">
+                                        <option value="png">PNG</option>
+                                        <option value="jpg">JPG / JPEG</option>
+                                        <option value="jpeg">JPEG</option>
+                                        <option value="webp">WebP</option>
+                                        <option value="svg">SVG</option>
+                                        <option value="bmp">BMP</option>
+                                        <option value="gif">GIF</option>
+                                        <option value="ico">ICO (Favicon)</option>
+                                        <option value="avif">AVIF</option>
+                                        <option value="tiff">TIFF</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label for="quality">Quality <span id="qualityValue">80</span>%</label>
+                                    <input type="range" id="quality" min="1" max="100" value="80">
+                                </div>
+
+                                <div class="setting-group">
+                                    <label for="resizeMode">Resize Mode</label>
+                                    <select id="resizeMode">
+                                        <option value="none">No Resize</option>
+                                        <option value="fit">Fit (Maintain Aspect)</option>
+                                        <option value="fill">Fill (Crop to Fit)</option>
+                                        <option value="stretch">Stretch (Distort)</option>
+                                        <option value="custom">Custom Dimensions</option>
+                                        <option value="circular">Circular Crop</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-group" id="resizeDimensions" style="display: none;">
+                                    <label for="resizeType">Size Type</label>
+                                    <select id="resizeType">
+                                        <option value="pixels">Pixels (Width × Height)</option>
+                                        <option value="percentage">Percentage</option>
+                                        <option value="maxfilesize">Max File Size</option>
+                                        <option value="maxdimensions">Max Dimensions</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-group" id="pixelDimensions" style="display: none;">
+                                    <label for="resizeWidth">Width (px)</label>
+                                    <input type="number" id="resizeWidth" placeholder="Auto" min="1">
+                                    <label for="resizeHeight" style="margin-top: 10px;">Height (px)</label>
+                                    <input type="number" id="resizeHeight" placeholder="Auto" min="1">
+                                    <label style="margin-top: 10px; display: flex; align-items: center;">
+                                        <input type="checkbox" id="keepAspectRatio" checked style="margin-right: 8px;">
+                                        Keep aspect ratio
+                                    </label>
+                                </div>
+
+                                <div class="setting-group" id="percentageDimensions" style="display: none;">
+                                    <label for="resizePercentage">Percentage <span
+                                            id="percentageValue">100</span>%</label>
+                                    <input type="range" id="resizePercentage" min="1" max="500" value="100">
+                                    <div class="preset-percentages">
+                                        <button class="percent-btn" data-percent="25">25%</button>
+                                        <button class="percent-btn" data-percent="50">50%</button>
+                                        <button class="percent-btn" data-percent="75">75%</button>
+                                        <button class="percent-btn" data-percent="200">200%</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group" id="maxFileSizeGroup" style="display: none;">
+                                    <label for="maxFileSize">Max File Size</label>
+                                    <select id="maxFileSize">
+                                        <option value="100">100 KB</option>
+                                        <option value="250">250 KB</option>
+                                        <option value="500">500 KB</option>
+                                        <option value="1000">1 MB</option>
+                                        <option value="2000">2 MB</option>
+                                        <option value="5000">5 MB</option>
+                                    </select>
+                                    <small style="color: var(--text-secondary); display: block; margin-top: 5px;">
+                                        Image will be resized to fit within this file size
+                                    </small>
+                                </div>
+
+                                <div class="setting-group" id="maxDimensionsGroup" style="display: none;">
+                                    <label for="maxWidth">Max Width (px)</label>
+                                    <input type="number" id="maxWidth" placeholder="1000" min="1">
+                                    <label for="maxHeight" style="margin-top: 10px;">Max Height (px)</label>
+                                    <input type="number" id="maxHeight" placeholder="1000" min="1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Options - Collapsible -->
+                        <details class="settings-section collapsible-section">
+                            <summary>🔧 Advanced Options</summary>
+                            <div class="settings-grid">
+                                <div class="setting-group" id="multiFormatGroup">
+                                    <label>
+                                        <input type="checkbox" id="convertMultipleFormats">
+                                        Convert to Multiple Formats at Once
+                                    </label>
+                                    <div id="formatSelection" style="display: none; margin-top: 10px;">
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="png" checked> PNG
+                                        </label>
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="jpg" checked> JPG / JPEG
+                                        </label>
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="webp"> WebP
+                                        </label>
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="svg"> SVG
+                                        </label>
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="bmp"> BMP
+                                        </label>
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="gif"> GIF
+                                        </label>
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="ico"> ICO
+                                        </label>
+                                        <label style="display: flex; align-items: center; margin: 5px 0;">
+                                            <input type="checkbox" class="format-option" value="avif"> AVIF
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group" id="backgroundColorGroup" style="display: none;">
+                                    <label for="backgroundColor">Background Color</label>
+                                    <div class="bg-color-options">
+                                        <input type="color" id="backgroundColor" value="#ffffff">
+                                        <button class="bg-preset-btn" data-color="#ffffff">White</button>
+                                        <button class="bg-preset-btn" data-color="#000000">Black</button>
+                                        <button class="bg-preset-btn" data-color="#transparent">Transparent</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group" id="advancedOptions" style="display: none;">
+                                    <label for="cropShape">Crop Shape</label>
+                                    <select id="cropShape">
+                                        <option value="square">Square</option>
+                                        <option value="circle">Circle</option>
+                                        <option value="original">Original</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="autoPadding">
+                                        Auto Padding (Square Icons)
+                                    </label>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="autoSharpening">
+                                        Auto Sharpening (After Downscale)
+                                    </label>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="preserveTransparency" checked>
+                                        Preserve Transparency (if supported)
+                                    </label>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="removeMetadata">
+                                        Remove Metadata (smaller file size)
+                                    </label>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label for="dpi">DPI/Resolution</label>
+                                    <select id="dpi">
+                                        <option value="72">72 DPI (Web)</option>
+                                        <option value="96">96 DPI (Standard)</option>
+                                        <option value="150">150 DPI (Print)</option>
+                                        <option value="300">300 DPI (High Print)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Pixel Improve Options - Collapsible -->
+                        <details class="settings-section collapsible-section">
+                            <summary>✨ Pixel Improve & Pro Filters</summary>
+                            <div class="settings-grid">
+                                <div class="setting-group">
+                                    <label for="brightness">Brightness (<span id="brightVal">100</span>%)</label>
+                                    <input type="range" id="brightness" min="0" max="200" value="100">
+                                </div>
+                                <div class="setting-group">
+                                    <label for="contrast">Contrast (<span id="contrastVal">100</span>%)</label>
+                                    <input type="range" id="contrast" min="0" max="200" value="100">
+                                </div>
+                                <div class="setting-group">
+                                    <label for="saturation">Saturation (<span id="satVal">100</span>%)</label>
+                                    <input type="range" id="saturation" min="0" max="200" value="100">
+                                </div>
+                                <div class="setting-group">
+                                    <label for="noiseReduction">Denoise/Smooth (<span id="noiseVal">0</span>%)</label>
+                                    <input type="range" id="noiseReduction" min="0" max="100" value="0">
+                                </div>
+                                <div class="setting-group">
+                                    <label for="sharpenIntensity">Sharpen Intensity (<span
+                                            id="sharpVal">0</span>%)</label>
+                                    <input type="range" id="sharpenIntensity" min="0" max="100" value="0">
+                                </div>
+                                <div class="setting-group">
+                                    <label for="upscaleAlgorithm">Sampling Engine</label>
+                                    <select id="upscaleAlgorithm">
+                                        <option value="auto">Auto (Native)</option>
+                                        <option value="high-quality">High Fidelity (Bicubic)</option>
+                                        <option value="lanczos">Ultra Glass (Lanczos 3)</option>
+                                        <option value="pixel-perfect">Pixel Perfect (Nearest)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-group" style="grid-column: 1 / -1;">
+                                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                        <label class="filter-chip"><input type="checkbox" id="aiClarity"> 💎 AI Ultra
+                                            Clarity</label>
+                                        <label class="filter-chip"><input type="checkbox" id="grayscaleFilter">
+                                            Grayscale</label>
+                                        <label class="filter-chip"><input type="checkbox" id="sepiaFilter">
+                                            Sepia</label>
+                                        <label class="filter-chip"><input type="checkbox" id="invertFilter">
+                                            Invert</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Output & File Options - Collapsible -->
+                        <details class="settings-section collapsible-section">
+                            <summary>📁 Output & File Options</summary>
+                            <div class="settings-grid">
+                                <div class="setting-group">
+                                    <label for="customNaming">File Naming Pattern</label>
+                                    <select id="customNaming">
+                                        <option value="original_size">Original_Name_Size.format</option>
+                                        <option value="original_widthxheight">Original_Name_WxH.format</option>
+                                        <option value="size_only">Size.format</option>
+                                        <option value="custom">Custom Pattern</option>
+                                    </select>
+                                    <input type="text" id="customNamingPattern"
+                                        placeholder="{name}_{width}x{height}.{format}"
+                                        style="margin-top: 8px; display: none; width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text);">
+                                    <small style="color: var(--text-secondary); display: block; margin-top: 5px;">
+                                        Variables: {name}, {width}, {height}, {format}, {index}
+                                    </small>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label for="zipFormat">Archive Format (Multiple Files)</label>
+                                    <select id="zipFormat">
+                                        <option value="zip">ZIP</option>
+                                        <option value="individual">Individual Files</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-group" id="zipOptionsGroup" style="display: none;">
+                                    <label for="zipCompressionLevel">ZIP Compression Level</label>
+                                    <select id="zipCompressionLevel">
+                                        <option value="fast">Fast (Lower compression)</option>
+                                        <option value="normal" selected>Normal</option>
+                                        <option value="maximum">Maximum (Best compression)</option>
+                                    </select>
+
+                                    <label for="zipFileName" style="margin-top: 10px;">Custom ZIP Filename</label>
+                                    <input type="text" id="zipFileName" placeholder="converted_images"
+                                        style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text);">
+
+                                    <label style="margin-top: 10px; display: flex; align-items: center;">
+                                        <input type="checkbox" id="organizeByFormat" style="margin-right: 8px;">
+                                        Organize by format (PNG/, JPG/, etc.)
+                                    </label>
+
+                                    <label style="margin-top: 5px; display: flex; align-items: center;">
+                                        <input type="checkbox" id="organizeBySize" style="margin-right: 8px;">
+                                        Organize by size
+                                    </label>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="folderImport">
+                                        Enable Folder Import
+                                    </label>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Appearance - Collapsible -->
+                        <details class="settings-section collapsible-section">
+                            <summary>🎨 Appearance</summary>
+                            <div class="settings-grid">
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="autoTheme" checked>
+                                        Auto Theme (Dark/Light based on system)
+                                    </label>
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="action-footer">
+                            <button class="btn btn-primary" id="convertBtn">
+                                <span class="btn-icon">🚀</span>
+                                <span>Convert All</span>
+                            </button>
+                            <button class="btn btn-secondary" id="clearBtn">
+                                <span class="btn-icon">🗑️</span>
+                                <span>Clear List</span>
+                            </button>
+                            <button class="btn btn-secondary" id="savePresetBtn">
+                                <span class="btn-icon">💾</span>
+                                <span>Save Preset</span>
+                            </button>
+                        </div>
+
+                        <!-- Custom User Presets -->
+                        <div class="user-presets-section" id="userPresetsSection" style="display: none;">
+                            <h4>📌 Your Custom Presets</h4>
+                            <div class="user-presets-list" id="userPresetsList"></div>
+                        </div>
+                    </section>
+
+                    <!-- Images Preview Grid -->
+                    <section class="images-grid" id="imagesGrid" style="display: none;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3>📸 Uploaded Images</h3>
+                            <div class="bulk-actions">
+                                <button class="btn btn-secondary btn-small" id="selectAllBtn" title="Select All">✓
+                                    Select
+                                    All</button>
+                                <button class="btn btn-secondary btn-small" id="deleteSelectedBtn"
+                                    title="Delete Selected" style="display: none;">🗑️ Delete Selected</button>
+                                <button class="btn btn-secondary btn-small" id="clearAllImagesBtn" title="Clear All">🗑️
+                                    Clear
+                                    All</button>
+                            </div>
+                        </div>
+                        <div class="grid-container" id="gridContainer"></div>
+                    </section>
+
+                    <!-- Progress Section -->
+                    <section class="progress-section" id="progressSection" style="display: none;">
+                        <h3>⏳ Conversion Progress</h3>
+                        <div class="progress-container" id="progressContainer"></div>
+                    </section>
+
+                    <!-- Results Section -->
+                    <section class="results-section" id="resultsSection" style="display: none;">
+                        <div class="results-container" id="resultsContainer"></div>
+                        <div class="results-footer">
+                            <button class="btn btn-primary btn-xl" id="downloadAllBtn">📦 Download All as ZIP</button>
+                        </div>
+                    </section>
+
+                    <!-- Conversion History Container (within converter view) -->
+                    <section class="history-section" id="historySection" style="display: none;">
+                        <h3>📜 Quick History</h3>
+                        <div class="history-list" id="historyList"></div>
+                        <button class="btn btn-secondary" id="clearHistoryBtn">Clear History</button>
+                    </section>
+                </div> <!-- End converterView -->
+
+                <div id="enhancerView" class="view" style="display: none;">
+                    <div class="enhancer-container">
+                        <div class="welcome-header">
+                            <span class="premium-label-pro">AI SUPER RESOLUTION</span>
+                            <h1>💎 Ultra Quality Enhancer</h1>
+                            <p>Restore details, remove noise, and sharpen low-resolution images locally.</p>
+                        </div>
+
+                        <div class="enhancer-main-layout">
+                            <div class="enhancer-controls glass-panel-pro">
+                                <div class="enhancer-upload-box" id="enhancerUploadBox">
+                                    <div class="upload-box-content">
+                                        <span class="upload-icon-mini">📸</span>
+                                        <p>Select Small/Low-Quality Image</p>
+                                        <input type="file" id="enhancerFileInput" accept="image/*" hidden>
+                                    </div>
+                                </div>
+
+                                <div class="enhancer-settings">
+                                    <div class="setting-group">
+                                        <label for="enhancerUpscale">Upscale Factor</label>
+                                        <select id="enhancerUpscale">
+                                            <option value="1">1x (Restore only)</option>
+                                            <option value="2" selected>2x (High Res)</option>
+                                            <option value="4">4x (Ultra HD)</option>
+                                        </select>
+                                    </div>
+                                    <div class="setting-group">
+                                        <label for="enhancerIntensity">Enhancement Strength (<span
+                                                id="enhancerIntensityVal">50</span>%)</label>
+                                        <input type="range" id="enhancerIntensity" min="0" max="100" value="50">
+                                    </div>
+                                    <div class="setting-group">
+                                        <label class="filter-chip"><input type="checkbox" id="enhancerDenoise" checked>
+                                            🌊 Denoise</label>
+                                        <label class="filter-chip"><input type="checkbox" id="enhancerClarify" checked>
+                                            ✨ Auto Clarity</label>
+                                    </div>
+                                    <button class="btn btn-primary btn-xl" id="runEnhancerBtn"
+                                        style="width: 100%; margin-top: 1rem;">
+                                        🚀 Enhance Image Now
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="enhancer-preview-area glass-panel-pro">
+                                <div class="comparison-slider" id="comparisonSlider">
+                                    <div class="before-image-container">
+                                        <canvas id="beforeCanvas"></canvas>
+                                        <span class="compare-label before">BEFORE (LOW RES)</span>
+                                    </div>
+                                    <div class="after-image-container" id="afterImageContainer">
+                                        <canvas id="afterCanvas"></canvas>
+                                        <span class="compare-label after">AFTER (ULTRA QUALITY)</span>
+                                    </div>
+                                    <div class="slider-handle" id="sliderHandle">
+                                        <div class="handle-line"></div>
+                                        <div class="handle-circle">↔</div>
+                                    </div>
+                                </div>
+                                <div id="enhancerResultActions"
+                                    style="display: none; margin-top: 1.5rem; justify-content: center; gap: 1rem;">
+                                    <button class="btn btn-primary" id="downloadEnhancedBtn">💾 Download
+                                        Enhanced</button>
+                                    <button class="btn btn-secondary" id="resetEnhancerBtn">🗑️ Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="historyView" class="view" style="display: none;">
+                    <div class="view-header">
+                        <h2>📜 Conversion History</h2>
+                        <p>Track your recent local image processing tasks</p>
+                    </div>
+                    <div class="history-list-container">
+                        <div class="history-list" id="mainHistoryList">
+                            <p class="empty-message">No history yet. Start converting images!</p>
+                        </div>
+                        <div class="history-actions" style="margin-top: 2rem;">
+                            <button class="btn btn-secondary" id="mainClearHistoryBtn">🗑️ Clear All History</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="presetsView" class="view" style="display: none;">
+                    <div class="view-header">
+                        <h2>📌 My Custom Presets</h2>
+                        <p>Save and manage your frequently used conversion settings</p>
+                    </div>
+                    <div id="mainUserPresetsList" class="user-presets-grid">
+                        <p class="empty-message">You haven't saved any custom presets yet.</p>
+                    </div>
+                </div>
+
+                <div id="settingsView" class="view" style="display: none;">
+                    <div class="view-header">
+                        <h2>⚙️ App Settings</h2>
+                        <p>Customize your Image Converter Pro experience</p>
+                    </div>
+                    <div class="settings-grid-main">
+                        <div class="setting-card">
+                            <h3>🎨 Appearance</h3>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="mainAutoTheme" checked>
+                                    Auto Theme (System Default)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="setting-card">
+                            <h3>📁 Output</h3>
+                            <div class="setting-item">
+                                <label for="defaultOutputDir">Default Output Directory</label>
+                                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                    <input type="text" id="defaultOutputDir" placeholder="Same as source" readonly>
+                                    <button class="btn btn-secondary btn-small" id="changeOutputDirBtn">Change</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="engineView" class="view" style="display: none;">
+                    <div class="engine-container">
+                        <!-- Background Glows -->
+                        <div class="engine-bg-glow engine-glow-1"></div>
+                        <div class="engine-bg-glow engine-glow-2"></div>
+
+                        <div class="view-header">
+                            <span class="premium-label-pro">OFFLINE INFRASTRUCTURE</span>
+                            <h2 style="font-size: 2.5rem; letter-spacing: -0.02em;">🛡️ Advanced <span class="title-accent">Local Engine</span></h2>
+                            <p>How Image Converter Pro processes your data without ever touching the cloud.</p>
+                        </div>
+
+                        <div class="engine-visual-flow">
+                            <!-- Flow Step 1 -->
+                            <div class="engine-step-card glass-panel-pro">
+                                <div class="step-number">01</div>
+                                <div class="step-icon">🔋</div>
+                                <h3>Hardware Load</h3>
+                                <p>App loads directly into your <strong>RAM</strong>. CPU reads instructions
+                                    line-by-line. No servers are contacted.</p>
+                            </div>
+
+                            <div class="flow-arrow">➜</div>
+
+                            <!-- Flow Step 2 -->
+                            <div class="engine-step-card glass-panel-pro">
+                                <div class="step-number">02</div>
+                                <div class="step-icon">🖱️</div>
+                                <h3>User Input</h3>
+                                <p>Settings, image files, and names go directly from your peripherals to the software
+                                    memory.</p>
+                            </div>
+
+                            <div class="flow-arrow">➜</div>
+
+                            <!-- Flow Step 3 -->
+                            <div class="engine-step-card glass-panel-pro">
+                                <div class="step-number">03</div>
+                                <div class="step-icon">🧠</div>
+                                <h3>Logic Engine</h3>
+                                <p>Hard-coded algorithms decide resizing, sharpening, and color logic locally on your
+                                    CPU/GPU.</p>
+                            </div>
+
+                            <div class="flow-arrow">➜</div>
+
+                            <!-- Flow Step 4 -->
+                            <div class="engine-step-card glass-panel-pro">
+                                <div class="step-number">04</div>
+                                <div class="step-icon">💾</div>
+                                <h3>Local DB</h3>
+                                <p>History and statistics are committed to <strong>Local Storage/SQLite</strong>. Data
+                                    stays on your disk.</p>
+                            </div>
+
+                            <div class="flow-arrow">➜</div>
+
+                            <!-- Flow Step 5 -->
+                            <div class="engine-step-card glass-panel-pro highlight">
+                                <div class="step-number">05</div>
+                                <div class="step-icon">🖥️</div>
+                                <h3>Screen Update</h3>
+                                <p>Interface refreshes to show results. The loop repeats thousands of times per session.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="engine-privacy-memo glass-panel-pro">
+                            <div class="memo-header">
+                                <span class="memo-icon">🔒</span>
+                                <h3>Zero Cloud Dependency</h3>
+                            </div>
+                            <p>Image Converter Pro = <strong>UI + Logic + Data</strong> all on one device. No APIs. No
+                                Internet tracking. No Privacy leaks. Your images are yours alone.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="aboutView" class="view" style="display: none;">
+                    <div class="about-container-premium">
+                        <!-- Background Glows -->
+                        <div class="about-bg-glow-1"></div>
+                        <div class="about-bg-glow-2"></div>
+
+                        <!-- Hero Section -->
+                        <div class="about-hero-pro">
+                            <div class="about-logo-wrapper-pro">
+                                <div class="about-logo-glow-pro"></div>
+                                <img src="assets/icon.png" alt="Logo" class="about-logo-pro">
+                            </div>
+                            <h1 class="about-title-pro">Image Converter <span class="title-accent">Pro</span></h1>
+                            <div class="about-version-badge">VERSION 1.2.5</div>
+                            <p class="about-tagline-pro">Elevating local image processing with industrial-grade
+                                precision.</p>
+                        </div>
+
+                        <!-- Main Content Grid -->
+                        <div class="about-grid-pro">
+                            <!-- Details Card -->
+                            <div class="about-card-pro main-details glass-panel-pro">
+                                <div class="about-card-header-pro">
+                                    <span class="premium-label-pro">PREMIUM SUITE</span>
+                                    <h3>Engineered for Professionals</h3>
+                                </div>
+                                <p class="about-description-pro">
+                                    Built for speed, privacy, and absolute control. Image Converter Pro leverages
+                                    multi-core optimization
+                                    to process thousands of images in seconds, keeping 100% of your data on your local
+                                    device.
+                                    No clouds, no subscriptions—just professional power at your fingertips.
+                                </p>
+
+                                <div class="about-features-pro">
+                                    <div class="feature-item-pro">
+                                        <div class="feature-icon-pro">🛡️</div>
+                                        <div class="feature-text-pro">
+                                            <h4>Local-First Privacy</h4>
+                                            <p>Your assets never touch a server. 100% offline, 100% secure.</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-item-pro">
+                                        <div class="feature-icon-pro">⚡</div>
+                                        <div class="feature-text-pro">
+                                            <h4>Multi-Core Engine</h4>
+                                            <p>Lightning-fast batch processing optimized for modern desktop CPUs.</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-item-pro">
+                                        <div class="feature-icon-pro">🎨</div>
+                                        <div class="feature-text-pro">
+                                            <h4>Professional Fidelity</h4>
+                                            <p>Advanced color profile preservation and metadata management.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stats & Actions Side -->
+                            <div class="about-side-pro">
+                                <!-- Stats Section -->
+                                <div class="about-stats-pro glass-panel-pro">
+                                    <div class="stat-card-pro">
+                                        <div class="stat-info-pro">
+                                            <div class="stat-value-pro" id="statTotalConverted">0</div>
+                                            <div class="stat-label-pro">TASKS DONE</div>
+                                        </div>
+                                        <div class="stat-icon-pro">✅</div>
+                                    </div>
+                                    <div class="stat-card-pro">
+                                        <div class="stat-info-pro">
+                                            <div class="stat-value-pro" id="statTotalFiles">0</div>
+                                            <div class="stat-label-pro">FILES PROCESSED</div>
+                                        </div>
+                                        <div class="stat-icon-pro">🖼️</div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="about-actions-pro">
+                                    <a href="https://github.com/Subhan-Haider" target="_blank" class="btn-premium-pro">
+                                        <span class="btn-icon-box">📦</span>
+                                        <div class="btn-text-box">
+                                            <span class="btn-sub">Open Project</span>
+                                            <span class="btn-main">GitHub Repository</span>
+                                        </div>
+                                    </a>
+                                    <button class="btn-premium-pro secondary" id="checkUpdatesBtn">
+                                        <span class="btn-icon-box">🔄</span>
+                                        <div class="btn-text-box">
+                                            <span class="btn-sub">V1.2.5</span>
+                                            <span class="btn-main">Check for Updates</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-footer-pro">
+                            <p class="about-credits-pro">Handcrafted with ❤️ by <strong>Subhan Haider</strong></p>
+                            <p class="about-copyright-pro">&copy; 2026 Image Converter Pro. Experience the Pro
+                                Difference.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Presets Modal -->
+                <div class="modal" id="presetModal" style="display: none;">
+                    <div class="modal-content">
+                        <h3>💾 Save Custom Preset</h3>
+                        <input type="text" id="presetName" placeholder="Preset name (e.g., My Logo Sizes)"
+                            style="width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text);">
+                        <div class="modal-buttons">
+                            <button class="btn btn-primary" id="savePresetConfirmBtn">Save</button>
+                            <button class="btn btn-secondary" id="cancelPresetBtn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Custom Size Modal -->
+                <div class="modal" id="editSizeModal" style="display: none;">
+                    <div class="modal-content">
+                        <h3>⚙️ Edit Custom Size</h3>
+                        <div class="modal-form">
+                            <div class="form-row">
+                                <label>Width (px)</label>
+                                <input type="number" id="editSizeWidth" min="1" class="modal-input">
+                            </div>
+                            <div class="form-row">
+                                <label>Height (px)</label>
+                                <input type="number" id="editSizeHeight" min="1" class="modal-input">
+                            </div>
+                            <div class="form-row">
+                                <label>Output Format</label>
+                                <select id="editSizeFormat" class="modal-input">
+                                    <option value="png">PNG</option>
+                                    <option value="jpg">JPG / JPEG</option>
+                                    <option value="jpeg">JPEG</option>
+                                    <option value="webp">WebP</option>
+                                    <option value="svg">SVG</option>
+                                    <option value="bmp">BMP</option>
+                                    <option value="gif">GIF</option>
+                                    <option value="ico">ICO</option>
+                                    <option value="avif">AVIF</option>
+                                    <option value="tiff">TIFF</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label>Quality <span id="editQualityValue">80</span>%</label>
+                                <input type="range" id="editSizeQuality" min="1" max="100" value="80"
+                                    class="modal-input">
+                            </div>
+                            <div class="form-row">
+                                <label>
+                                    <input type="checkbox" id="editSizeKeepAspect">
+                                    Keep aspect ratio
+                                </label>
+                            </div>
+                            <div class="form-row">
+                                <label>Background Color</label>
+                                <input type="color" id="editSizeBackground" value="#ffffff" class="modal-input">
+                            </div>
+                            <div class="form-row">
+                                <label>Resize Mode</label>
+                                <select id="editSizeResizeMode" class="modal-input">
+                                    <option value="fit">Fit (Maintain Aspect)</option>
+                                    <option value="fill">Fill (Crop to Fit)</option>
+                                    <option value="stretch">Stretch</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-buttons">
+                            <button class="btn btn-primary" id="saveSizeEditBtn">Save Changes</button>
+                            <button class="btn btn-secondary" id="cancelSizeEditBtn">Cancel</button>
+                        </div>
+                    </div>
+                </div> <!-- End container -->
+        </main>
+    </div> <!-- End app-layout -->
+
+    <!-- Onboarding / Welcome Modal -->
+    <div class="modal onboard-modal" id="onboardModal" style="display: none;">
+        <div class="modal-content premium-card onboarding-card">
+            <div class="onboard-header">
+                <div class="onboard-logo-glow">
+                    <img src="assets/icon.png" alt="Logo" class="onboard-logo">
+                </div>
+                <h2>Welcome to Pro Conversion</h2>
+                <p>Experience the next level of local image processing.</p>
+            </div>
+
+            <div class="onboard-features">
+                <div class="onboard-feature">
+                    <div class="onboard-icon-box">⚡</div>
+                    <div class="onboard-text">
+                        <h4>Bulk Processing</h4>
+                        <p>Convert thousands of images in seconds with multi-core optimization.</p>
+                    </div>
+                </div>
+                <div class="onboard-feature">
+                    <div class="onboard-icon-box">🛡️</div>
+                    <div class="onboard-text">
+                        <h4>Privacy First</h4>
+                        <p>No clouds, no servers. Your data stays 100% on your device.</p>
+                    </div>
+                </div>
+                <div class="onboard-feature">
+                    <div class="onboard-icon-box">📌</div>
+                    <div class="onboard-text">
+                        <h4>Smart Presets</h4>
+                        <p>Save your favorite dimensions and formats for easy reuse.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="onboardCloseBtn" style="width: 100%; margin-top: 1rem;">
+                Get Started
+            </button>
+            <p class="onboard-footer">Version 1.2.5 • Developed by Subhan Haider</p>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer class="app-status-bar">
+        <div class="status-left">
+            <span class="status-pill success"></span>
+            <span class="status-text">System Ready</span>
+        </div>
+        <div class="status-center">
+            <p>🔒 100% Local Processing • Hardware Acceleration Active</p>
+        </div>
+        <div class="status-right">
+            <p>V1.2.5 • Developed by <a href="https://github.com/Subhan-Haider" target="_blank"
+                    class="credit-link">Subhan Haider</a></p>
+        </div>
+    </footer>
+
+    <!-- Keyboard Shortcuts -->
+    <div class="keyboard-shortcuts">
+        <div class="shortcuts-panel" id="shortcutsPanel">
+            <h4 style="margin-bottom: 1rem;">⌨️ Master Shortcuts</h4>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
+                <div style="display: flex; justify-content: space-between;"><span>Upload</span> <kbd>Ctrl + U</kbd>
+                </div>
+                <div style="display: flex; justify-content: space-between;"><span>Process</span> <kbd>Ctrl + Enter</kbd>
+                </div>
+                <div style="display: flex; justify-content: space-between;"><span>Clear</span> <kbd>Ctrl + Z</kbd></div>
+                <div style="display: flex; justify-content: space-between;"><span>Download</span> <kbd>Ctrl + D</kbd>
+                </div>
+                <div style="display: flex; justify-content: space-between;"><span>History</span> <kbd>Ctrl + H</kbd>
+                </div>
+            </div>
+        </div>
+        <button class="shortcuts-btn" id="shortcutsBtn" title="Keyboard Shortcuts">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

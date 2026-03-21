@@ -1,0 +1,62 @@
+# Electron Builder Configuration
+# This file explicitly disables code signing to prevent winCodeSign download
+
+appId: com.imageconverterpro.desktop
+productName: Image Converter Pro
+directories:
+  output: dist
+
+files:
+  - "**/*"
+  - "!node_modules/**/*"
+  - "node_modules/electron/**/*"
+
+win:
+  target:
+    - nsis
+    - portable
+    - appx
+  icon: assets/icon.ico
+  sign: null
+  signingHashAlgorithms: []
+  verifyUpdateCodeSignature: false
+  certificateFile: null
+  certificatePassword: null
+  signDlls: false
+  signAndEditExecutable: false
+
+mac:
+  target:
+    - dmg
+    - zip
+  icon: assets/icon.icns
+  category: public.app-category.utilities
+
+linux:
+  target:
+    - AppImage
+    - deb
+    - rpm
+  icon: assets/icon.png
+  category: Graphics
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "Image Converter Pro"
+  installerIcon: "assets/icon.ico"
+  uninstallerIcon: "assets/icon.ico"
+  installerHeaderIcon: "assets/icon.ico"
+
+appx:
+  identityName: "REPLACE_WITH_IDENTITY_NAME"
+  publisher: "REPLACE_WITH_PUBLISHER_CN"
+  publisherDisplayName: "REPLACE_WITH_PUBLISHER_DISPLAY_NAME"
+  applicationId: "ImageConverterPro"
+  displayName: "Image Converter Pro"
+  languages: ["en-US"]
+  showNameOnTiles: true
+  backgroundColor: "#6366f1"
+

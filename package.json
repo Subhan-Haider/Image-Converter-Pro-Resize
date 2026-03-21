@@ -59,7 +59,7 @@
         "deb",
         "rpm"
       ],
-      "icon": "assets/icon.png",
+      "icon": "assets/icon_new.png",
       "category": "Graphics",
       "maintainer": "Subhan Haider <setupg98@gmail.com>"
     },

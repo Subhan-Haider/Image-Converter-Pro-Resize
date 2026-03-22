@@ -1,8 +1,9 @@
 # Electron Builder Configuration
 # This file explicitly disables code signing to prevent winCodeSign download
 
-appId: com.imageconverterpro.desktop
-productName: Image Converter Pro
+appId: SubhanStore.ImageConverterProResize
+productName: Image Converter Pro and Resize
+description: Image Converter Pro &amp; Resize - Desktop Application
 directories:
   output: dist
 
@@ -51,11 +52,11 @@ nsis:
   installerHeaderIcon: "assets/icon.ico"
 
 appx:
-  identityName: "REPLACE_WITH_IDENTITY_NAME"
-  publisher: "REPLACE_WITH_PUBLISHER_CN"
-  publisherDisplayName: "REPLACE_WITH_PUBLISHER_DISPLAY_NAME"
+  identityName: "SubhanStore.ImageConverterProResize"
+  publisher: "CN=033AC539-6559-4258-97EB-6268BC2B6B91"
+  publisherDisplayName: "Subhan_App"
   applicationId: "ImageConverterPro"
-  displayName: "Image Converter Pro"
+  displayName: "Image Converter Pro &amp; Resize"
   languages: ["en-US"]
   showNameOnTiles: true
   backgroundColor: "#6366f1"

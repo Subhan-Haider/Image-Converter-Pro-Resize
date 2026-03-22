@@ -1,7 +1,7 @@
 {
-  "name": "image-converter-pro-desktop",
+  "name": "image-converter-pro-resize",
   "version": "1.0.0",
-  "description": "Image Converter Pro - Desktop Application",
+  "description": "Image Converter Pro &amp; Resize - Desktop Application",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -30,8 +30,8 @@
   },
   "dependencies": {},
   "build": {
-    "appId": "com.imageconverterpro.desktop",
-    "productName": "Image Converter Pro",
+    "appId": "SubhanStore.ImageConverterProResize",
+    "productName": "Image Converter Pro and Resize",
     "icon": "assets/icon.png",
     "directories": {
       "output": "dist"
@@ -50,11 +50,11 @@
       "forceCodeSigning": false
     },
     "appx": {
-      "publisher": "CN=Subhan Haider",
-      "publisherDisplayName": "Subhan Haider",
-      "identityName": "com.imageconverterpro.desktop",
+      "publisher": "CN=033AC539-6559-4258-97EB-6268BC2B6B91",
+      "publisherDisplayName": "Subhan_App",
+      "identityName": "SubhanStore.ImageConverterProResize",
       "applicationId": "ImageConverterPro",
-      "displayName": "Image Converter Pro",
+      "displayName": "Image Converter Pro &amp; Resize",
       "languages": [
         "en-US"
       ],
